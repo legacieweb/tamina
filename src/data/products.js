@@ -7,7 +7,7 @@ export const heroSlides = [
     subtitle: "Glow Naturally",
     description: "Discover our curated summer collection featuring lightweight formulas and radiant finishes.",
     link: "/collections/summer-beauty",
-    targetDate: "2026-07-15",
+    targetDate: "2026-09-15",
     discount: 25
   },
   {
@@ -52,7 +52,7 @@ export const collections = [
     heroImage: "https://i.imgur.com/v9Wyh3w.jpeg",
     productIds: [1, 2, 3, 26],
     discount: 25,
-    targetDate: "2026-07-15",
+    targetDate: "2026-09-15",
     tag: "Featured Collection"
   },
   {
@@ -105,7 +105,7 @@ export const collections = [
     heroImage: "https://images.unsplash.com/photo-1556909189-5ac749df0ab1?w=1600&auto=format&fit=crop&q=80",
     productIds: [31, 32, 33, 34],
     discount: 25,
-    targetDate: "2026-07-20",
+    targetDate: "2026-09-20",
     tag: "Bundle"
   }
 ]

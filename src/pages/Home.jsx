@@ -322,7 +322,7 @@ const Home = () => {
               </h2>
               
               <div className="inline-block bg-white/90 backdrop-blur-md px-4 py-2 sm:px-8 sm:py-5 md:px-12 md:py-10 rounded-xl shadow-2xl mb-16 border border-rose-100">
-                <TimerCountdown targetDate="2026-07-01" size="large" />
+                <TimerCountdown targetDate="2026-09-01" size="large" />
               </div>
             </motion.div>
 
