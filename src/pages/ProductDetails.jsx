@@ -4,6 +4,7 @@ import { products } from '../data/products'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronRight, ChevronLeft, Truck, ShieldCheck, Heart, Plus, Share2, Info, Check } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { Helmet } from 'react-helmet-async'
 
 const ProductDetails = () => {
   const { id } = useParams()
@@ -85,7 +86,26 @@ const ProductDetails = () => {
   };
 
   return (
-    <div className="bg-white pt-32">
+    <>
+      <Helmet>
+        <title>{product.name} | Tamina Beauty</title>
+        <meta name="description" content={product.description} />
+        <meta property="og:type" content="product" />
+        <meta property="og:site_name" content="Tamina Beauty" />
+        <meta property="og:url" content={`https://taminabeauty.iyonicorp.com/#/product/${product.id}`} />
+        <meta property="og:title" content={`${product.name} | Tamina Beauty`} />
+        <meta property="og:description" content={product.description} />
+        <meta property="og:image" content={product.images[0]} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={product.name} />
+        <meta property="og:locale" content="en_US" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${product.name} | Tamina Beauty`} />
+        <meta name="twitter:description" content={product.description} />
+        <meta name="twitter:image" content={product.images[0]} />
+      </Helmet>
+      <div className="bg-white pt-32">
       <div className="max-w-[1800px] mx-auto px-6 md:px-12 pb-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
           
@@ -355,7 +375,8 @@ const ProductDetails = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 }
 

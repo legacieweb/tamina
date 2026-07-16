@@ -6,6 +6,7 @@ import { ArrowUpRight, Star, Leaf, Shield, Truck, Heart, ChevronLeft, ChevronRig
 import InteractiveProductCard from '../components/InteractiveProductCard'
 import TimerCountdown from '../components/TimerCountdown'
 import CountrySelector from '../components/CountrySelector'
+import { Helmet } from 'react-helmet-async'
 
 const shuffleArray = (array) => {
   const shuffled = [...array]
@@ -187,7 +188,26 @@ const Home = () => {
   }
 
   return (
-    <div ref={containerRef} className="bg-white">
+    <>
+      <Helmet>
+        <title>Tamina Beauty | Clean Conscious Beauty</title>
+        <meta name="description" content="Clean, conscious beauty crafted in USA. Ethically sourced botanicals meet luxurious formulations for your radiant transformation. Shop skincare, makeup, fragrance & more." />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Tamina Beauty" />
+        <meta property="og:url" content="https://taminabeauty.iyonicorp.com/#/" />
+        <meta property="og:title" content="Tamina Beauty | Clean Conscious Beauty" />
+        <meta property="og:description" content="Premium clean beauty products with international shipping. Ethically sourced botanicals, cruelty-free formulations." />
+        <meta property="og:image" content="https://i.imgur.com/FMWyUYh.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Tamina Beauty - Premium Clean Beauty" />
+        <meta property="og:locale" content="en_US" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Tamina Beauty | Clean Conscious Beauty" />
+        <meta name="twitter:description" content="Premium clean beauty products with international shipping." />
+        <meta name="twitter:image" content="https://i.imgur.com/FMWyUYh.png" />
+      </Helmet>
+      <div ref={containerRef} className="bg-white">
       <CountrySelector onCountrySelect={setSelectedCountry} />
       <HeroCarousel />
 
@@ -432,7 +452,8 @@ const Home = () => {
           "True beauty comes from embracing your authentic self."
         </h2>
       </div>
-    </div>
+      </div>
+    </>
   )
 }
 

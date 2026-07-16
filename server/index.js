@@ -218,13 +218,63 @@ app.get('/api/users', async (req, res) => {
 app.delete('/api/users/:id', async (req, res) => {
   const { id } = req.params;
   try {
-    // Delete user's orders first (if any)
     await query('DELETE FROM orders WHERE user_id = $1', [id]);
     await query('DELETE FROM users WHERE id = $1', [id]);
     res.json({ message: 'User and associated data deleted successfully' });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
+});
+
+// --- OG Meta Endpoints for Social Media ---
+
+app.get('/api/og/product/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const result = await query('SELECT * FROM products WHERE id = $1', [id]);
+    const product = result.rows[0];
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    res.json({
+      title: `${product.name} | Tamina Beauty`,
+      description: product.description,
+      image: product.images?.[0] || 'https://i.imgur.com/FMWyUYh.png',
+      url: `https://taminabeauty.iyonicorp.com/#/product/${product.id}`
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/api/og/collection/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const result = await query('SELECT * FROM collections WHERE id = $1', [id]);
+    const collection = result.rows[0];
+    if (!collection) {
+      return res.status(404).json({ error: 'Collection not found' });
+    }
+    res.json({
+      title: `${collection.title} | Tamina Beauty Collections`,
+      description: collection.description,
+      image: collection.heroImage || 'https://i.imgur.com/FMWyUYh.png',
+      url: `https://taminabeauty.iyonicorp.com/#/collections/${collection.id}`
+    });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.get('/api/og/category/:category', async (req, res) => {
+  const { category } = req.params;
+  const categoryDisplayName = category === 'All' ? 'All Beauty' : category;
+  res.json({
+    title: `${categoryDisplayName} | Tamina Beauty`,
+    description: `Shop ${categoryDisplayName.toLowerCase()} from Tamina Beauty. Premium clean beauty products.`,
+    image: 'https://i.imgur.com/FMWyUYh.png',
+    url: `https://taminabeauty.iyonicorp.com/#/products?category=${encodeURIComponent(category)}`
+  });
 });
 
 app.listen(PORT, () => {
