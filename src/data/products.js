@@ -3,11 +3,11 @@ export const heroSlides = [
     id: 'slide1',
     image: "https://i.imgur.com/VJClvtl.jpeg",
     tag: "Featured Collection",
-    title: "Summer Beauty Edit",
-    subtitle: "Glow Naturally",
-    description: "Discover our curated summer collection featuring lightweight formulas and radiant finishes.",
-    link: "/collections/summer-beauty",
-    targetDate: "2026-09-15",
+    title: "Fall Vibes",
+    subtitle: "The Best of Vibes",
+    description: "Discover our curated fall collection featuring lightweight formulas and radiant finishes.",
+    link: "/collections/fall-vibes",
+    targetDate: "2026-10-15",
     discount: 25
   },
   {
@@ -45,14 +45,14 @@ export const heroSlides = [
 
 export const collections = [
   {
-    id: 'summer-beauty',
-    title: "Summer Beauty Edit",
-    subtitle: "Glow Naturally",
-    description: "Discover our curated summer collection featuring lightweight formulas and radiant finishes.",
+    id: 'fall-vibes',
+    title: "Fall Vibes",
+    subtitle: "The Best of Vibes",
+    description: "Discover our curated fall collection featuring lightweight formulas and radiant finishes.",
     heroImage: "https://i.imgur.com/v9Wyh3w.jpeg",
     productIds: [1, 2, 3, 26],
     discount: 25,
-    targetDate: "2026-09-15",
+    targetDate: "2026-10-15",
     tag: "Featured Collection"
   },
   {
@@ -105,7 +105,7 @@ export const collections = [
     heroImage: "https://images.unsplash.com/photo-1556909189-5ac749df0ab1?w=1600&auto=format&fit=crop&q=80",
     productIds: [31, 32, 33, 34],
     discount: 25,
-    targetDate: "2026-09-20",
+    targetDate: "2026-10-20",
     tag: "Bundle"
   }
 ]
