@@ -3305,7 +3305,7 @@ category: "Skincare",
       "https://oss-cf.cjdropshipping.com/product/2025/05/03/05/1ac6db4e-8cdb-469c-b572-0c81a64df669_trans.jpeg?x-oss-process=image%2Fformat%2Cwebp"
     ], // Added empty strings for the remaining images
     variants: [
-      { id: 'v127', size: 'Glue Type', color: 'Leopard Print French Style', stock: 20, price: 19.99 }
+      { id: 'v127', size: 'Glue Type', color: 'Leopard Print French Style', stock: 42, price: 19.99 }
     ],
         shipping: {
       USA: "8-12 business days",
@@ -3358,5 +3358,139 @@ category: "Skincare",
     },
     category: "Nails",
     rating: 4.8
+  },
+    {
+    id: 124,
+    name: "Nail Powder Acrylic System Kit Professional Nail Art Tool Set Contain Glass Cup Acrylic Liquid Extention Carving Manicure",
+    price: 22,
+    description: "A Nail Powder Acrylic System Kit with a glass dappen dish, acrylic liquid (monomer), and carving tools is a 6-piece to 16-piece set designed for building acrylic nail extensions and sculpting 3D nail art at home or in a salon",
+    images: [
+      "https://cf.cjdropshipping.com/1617447564011.jpg",
+      "https://cf.cjdropshipping.com/1617447518014.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://i.ebayimg.com/thumbs/images/g/TXYAAOSw2WRmkfHZ/s-l500.jpg",
+      "https://i.ebayimg.com/images/g/KD0AAOSwcnZmkfHZ/s-l960.webp",
+      "https://i.ebayimg.com/images/g/logAAOSwXXFmkfHZ/s-l960.webp",
+      "https://i.ebayimg.com/images/g/0IwAAOSwtGxmkfHZ/s-l960.webp",
+      "https://i.ebayimg.com/images/g/0IoAAOSw265mkfHc/s-l960.webp"
+    ], // Added empty strings for the remaining images
+    variants: [
+      { id: 'v129', size: '6pcs/set', stock: 86, price: 22 }
+    ],
+        shipping: {
+      USA: "5-11 business days",
+      Canada: "8-12 business days",
+      UK: "9-10 business days"
+    },
+    category: "Nails",
+    rating: 4.9
+  },
+   {
+    id: 125,
+    name: "Professional Scissors Nail Clippers Set Ear Spoon Dead Skin Pliers Nail Cutting Pliers Pedicure Knife Nail Groove Trimmers",
+    price: 26,
+    description: "A Professional Scissors and Nail Clippers Set with an ear spoon, dead skin pliers, nail cutting pliers, pedicure knife, and nail groove trimmers is an all-in-one stainless steel manicure and pedicure kit designed for home or salon grooming",
+    images: [
+      "https://silverlaneshop.com/cdn/shop/files/a3ad4c3a-b90a-4a6c-8233-a7ecc74fd819.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/ace65a28-3dde-473b-aa97-b89b74d6f771.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/fab3ec6e-0f46-45d2-a53f-749548a79760.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/f634871c-3de1-481e-9204-c07b4717c06d.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/df762cf7-3aff-476b-b51b-f72dabd18699.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/737edc25-c62d-4024-ad86-cfdc79f32fa2.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/aca2c079-222f-4cd1-8387-433142d65f1c.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/e1837369-55f6-4456-bf80-5e733d419d77.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/4ba6dcd5-7c3a-4224-a345-9237a7d94c77.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/6e57355b-0526-4d4c-99aa-a241f55a64a8.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/f2d7c969-4e2e-4259-9f70-13f1a59b5c79.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/4de57a5e-7f7b-4090-a303-568b903012f7.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/bfbfe38f-a469-44bf-a0a3-d3f843810f71.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/8e27f0a1-f764-4091-bb5a-3071043d8731.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/aa922005-2550-4a4b-96f2-40c956aab07b.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/40f7fbb4-e4c0-4fb9-ab4b-fb27ccfd5a4a.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/65fceab4-a460-43d8-b9f2-f7bfaeb8e404.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/8b778187-3f2e-40f9-9067-f657e1748072.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/99fa4e9d-99b1-443f-8310-1ece6cc4a49c.jpg?v=1778384516&width=832",
+      "https://silverlaneshop.com/cdn/shop/files/81286591-25d1-4300-9d09-a1d063e4498d.jpg?v=1778384516&width=832"
+    ],
+    variants: [
+      { id: 'v125-1', size: 'style1',stock: 20, price: 26, imageIndex: 0 },
+      { id: 'v125-2', size: 'style2', stock: 20, price: 26, imageIndex: 1 },
+      { id: 'v125-3', size: 'style3', stock: 20, price: 17, imageIndex: 2 },
+      { id: 'v125-4', size: 'style4', stock: 20, price: 17, imageIndex: 3 },
+      { id: 'v125-5', size: 'style5',  stock: 20, price: 18, imageIndex: 4 },
+      { id: 'v125-6', size: 'style6', stock: 20, price: 28, imageIndex: 5 },
+      { id: 'v125-7', size: 'style7', stock: 20, price: 28, imageIndex: 6 },
+      { id: 'v125-8', size: 'style8',  stock: 20, price: 28, imageIndex: 7 },
+      { id: 'v125-9', size: 'style9', stock: 20, price: 14, imageIndex: 8 },
+      { id: 'v125-10', size: 'style10', stock: 20, price: 16, imageIndex: 9 },
+      { id: 'v125-11', size: 'style11', stock: 20, price: 22, imageIndex: 10 },
+      { id: 'v125-12', size: 'style12', stock: 20, price: 20, imageIndex: 11 },
+      { id: 'v125-13', size: 'style13', stock: 20, price: 24, imageIndex: 12 },
+      { id: 'v125-14', size: 'style14', stock: 20, price: 20, imageIndex: 13 },
+      { id: 'v125-15', size: 'style15', stock: 20, price: 22, imageIndex: 14 },
+      { id: 'v125-16', size: 'style16', stock: 20, price: 24, imageIndex: 15 },
+      { id: 'v125-17', size: 'style17', stock: 20, price: 22, imageIndex: 16 },
+      { id: 'v125-18', size: 'style18', stock: 20, price: 22, imageIndex: 17 },
+            { id: 'v125-19', size: 'style19', stock: 20, price: 22, imageIndex: 17 },
+                  { id: 'v125-20', size: 'style20', stock: 20, price: 24, imageIndex: 17 }
+
+      
+    ],
+    shipping: {
+      USA: "5-11 business days",
+      Canada: "6-11 business days",
+      UK: "6-9 business days"
+    },
+    category: "Nails",
+    rating: 4.8
+  },
+      {
+    id: 126,
+    name: "Dark Spider Halloween Wear Armor Sweet And Cool",
+    price: 10,
+    description: "The Dark Spider Halloween Wear Armor Sweet And Cool is a set of long wearable press-on nails (often called wear armor in product listings) featuring a cartoon spider design in a dark CZ046 color palette",
+    images: [
+      "https://cf.cjdropshipping.com/9370e898-570f-4950-bd6c-3fdb1136a9e0.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/1b55a09e-0e3e-4d6d-8855-3ddf35cbab60.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/b857dcff-9cb7-4130-9bd4-358857fb88ef.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/c1b1eb35-4048-48cf-bc44-e8a4d6b2fc6f.jpg?x-oss-process=image%2Fformat%2Cwebp",
+      "https://cf.cjdropshipping.com/5da51192-a0fa-4d85-a747-aadeeeac51b3.png?x-oss-process=image%2Fformat%2Cwebp"
+    ], // Added empty strings for the remaining images
+    variants: [
+      { id: 'v126', size: 'CZ046', stock: 86, price: 10 }
+    ],
+        shipping: {
+      USA: "5-11 business days",
+      Canada: "8-12 business days",
+      UK: "9-10 business days"
+    },
+    category: "Nails",
+    rating: 4.9
+  },
+  {
+    id: 127,
+    name: "3 Color Polygel Pack Mold Tips",
+    price: 20,
+    description: "3 Color Polygel Pack Mold Tips is a set of three different colored polygel nail tips that can be used for creating custom nail designs. The pack includes a variety of colors to mix and match for unique nail art",
+    images: [
+      "https://i.ebayimg.com/images/g/1p4AAOSwuQlieWNR/s-l1600.webp",
+      "https://i.ebayimg.com/images/g/BhUAAOSwsaZieWNj/s-l960.webp",
+      "https://i.ebayimg.com/images/g/1eQAAOSwwZxieWNl/s-l960.webp",
+      "https://i.ebayimg.com/images/g/K5MAAOSwanlieWNo/s-l960.webp",
+      "https://i.ebayimg.com/images/g/fDcAAOSwksdieWNq/s-l1600.webp",
+      "https://i.ebayimg.com/images/g/-pcAAOSwuPdieWNr/s-l960.webp",
+      "https://i.ebayimg.com/images/g/BG4AAOSwH9VieWNt/s-l960.webp",
+      "https://i.ebayimg.com/images/g/7XoAAOSwpE1ieWNv/s-l960.webp",
+      "https://i.ebayimg.com/images/g/1wUAAOSwuQlieWNw/s-l960.webp"
+    ], // Added empty strings for the remaining images
+    variants: [
+      { id: 'v127', size: '3color with 48pcs mold tips', stock: 86, price: 20 }
+    ],
+        shipping: {
+      USA: "5-11 business days",
+      Canada: "8-12 business days",
+      UK: "9-10 business days"
+    },
+    category: "Nails",
+    rating: 4.9
   },
 ];
