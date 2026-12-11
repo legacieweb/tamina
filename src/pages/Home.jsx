@@ -170,7 +170,7 @@ const Home = () => {
     if (!selectedCountry) { setSeasonInfo(null); return }
     const current = getSeasonInfo(selectedCountry)
     setSeasonInfo(current)
-    const timer = setTimeout(() => setSeasonInfo(getSeasonInfo(selectedCountry)), Math.max(0, new Date(current.targetDate).getTime() - Date.now()))
+    const timer = setTimeout(() => setSeasonInfo(getSeasonInfo(selectedCountry)), Math.max(0, new Date(current.saleEndsAt).getTime() - Date.now()))
     return () => clearTimeout(timer)
   }, [selectedCountry, seasonInfo?.season])
 
@@ -347,12 +347,12 @@ const Home = () => {
                 {seasonInfo ? `${seasonInfo.season} in ${seasonInfo.regionName}` : 'A Season of Beauty'}
               </span>
               <h2 className="text-4xl md:text-6xl font-black elegant-font tracking-tighter mb-12 text-primary">
-                {seasonInfo ? `${seasonInfo.season}, Beautifully` : 'Beauty for Every Season'}
+                {seasonInfo ? `${seasonInfo.season} Season Sale` : 'Beauty for Every Season'}
               </h2>
-              <p className="text-gray-600 max-w-xl mx-auto mb-8">{seasonInfo?.note || 'Thoughtful beauty picks, tailored to the season wherever you are.'}</p>
-              {seasonInfo && <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-4">{seasonInfo.nextSeason} arrives in</p>}
+              <p className="text-gray-600 max-w-xl mx-auto mb-8">{seasonInfo ? `${seasonInfo.note} Explore the ${seasonInfo.season.toLowerCase()} edit before the offers end.` : 'Thoughtful beauty picks, tailored to the season wherever you are.'}</p>
+              {seasonInfo && <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-4">The {seasonInfo.season} sale ends in</p>}
               <div className="inline-block bg-white/90 backdrop-blur-md px-4 py-2 sm:px-8 sm:py-5 md:px-12 md:py-10 rounded-xl shadow-2xl mb-6 border border-rose-100">
-                {seasonInfo ? <TimerCountdown targetDate={seasonInfo.targetDate} size="large" /> : <span className="text-sm font-bold text-primary">Choose your region to see your seasonal countdown</span>}
+                {seasonInfo ? <TimerCountdown targetDate={seasonInfo.saleEndsAt} size="large" /> : <span className="text-sm font-bold text-primary">Choose your region to see your seasonal sale</span>}
               </div>
             </motion.div>
 

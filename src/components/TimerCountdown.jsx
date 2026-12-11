@@ -20,10 +20,9 @@ export const getSeasonInfo = (region, now = new Date()) => {
 
   return {
     season: season.name,
-    nextSeason: nextSeason.name,
     note: season.note,
     regionName: region === 'USA' ? 'United States' : region === 'UK' ? 'United Kingdom' : 'Canada',
-    targetDate: targetDate.toISOString()
+    saleEndsAt: targetDate.toISOString()
   }
 }
 
