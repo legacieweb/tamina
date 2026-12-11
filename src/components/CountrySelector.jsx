@@ -1,125 +1,111 @@
-import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { X, Truck, Sparkles } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Globe2, Sparkles, X } from 'lucide-react'
 
-const CountrySelector = ({ onCountrySelect, open = false, onClose }) => {
-  const [isOpen, setIsOpen] = useState(false)
+const countries = [
+  { name: 'United States', code: 'USA', flag: '🇺🇸', detail: 'Shop in the USA' },
+  { name: 'Canada', code: 'Canada', flag: '🇨🇦', detail: 'Shop in Canada' },
+  { name: 'United Kingdom', code: 'UK', flag: '🇬🇧', detail: 'Shop in the UK' },
+]
 
-  useEffect(() => {
-    const savedCountry = localStorage.getItem('selectedCountry')
-    if (!savedCountry) {
-      setIsOpen(true)
-    }
-  }, [])
+const CountrySelector = ({ onCountrySelect, selectedCountry, open = false, onClose }) => {
+  const [isOpen, setIsOpen] = useState(() => !localStorage.getItem('selectedCountry'))
+  const selected = countries.find(country => country.code === selectedCountry)
 
   useEffect(() => {
     if (open) setIsOpen(true)
   }, [open])
 
-  const handleCountrySelect = (country) => {
-    localStorage.setItem('selectedCountry', country)
-    onCountrySelect(country)
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        onClose?.()
+      }
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [isOpen, onClose])
+
+  const closePicker = () => {
     setIsOpen(false)
     onClose?.()
   }
 
-  const countries = [
-    { name: 'United States', code: 'USA', flag: '🇺🇸' },
-    { name: 'Canada', code: 'Canada', flag: '🇨🇦' },
-    { name: 'United Kingdom', code: 'UK', flag: '🇬🇧' },
-  ]
+  const handleCountrySelect = (country) => {
+    localStorage.setItem('selectedCountry', country.code)
+    onCountrySelect(country.code)
+    closePicker()
+  }
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 30 }}
-            transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-            className="bg-white rounded-3xl max-w-sm w-full relative overflow-hidden shadow-2xl"
+    <div className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-[200] flex flex-col items-end gap-3">
+      <AnimatePresence>
+        {isOpen && (
+          <motion.section
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+            aria-label="Choose your shopping region"
+            className="w-[min(21rem,calc(100vw-2rem))] rounded-[1.75rem] border border-white/70 bg-white/95 p-5 shadow-[0_24px_80px_-24px_rgba(104,34,66,0.42)] backdrop-blur-xl"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-accent/20 to-rose-200/20 rounded-full -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-pink-200/20 to-accent/20 rounded-full translate-y-1/2 -translate-x-1/4" />
-
-            <button
-              onClick={() => { setIsOpen(false); onClose?.() }}
-              className="absolute top-4 right-4 text-gray-300 hover:text-primary transition-colors z-10"
-            >
-              <X size={20} />
-            </button>
-
-            <div className="relative px-6 pt-10 pb-6">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.1, type: 'spring' }}
-                className="w-20 h-20 bg-pink-500 rounded-full flex items-center justify-center mx-auto mb-5 shadow-lg"
-              >
-                <img
-                  src="/taya-lady-mark.svg"
-                  alt="Taya Lady"
-                  className="w-12 h-12 object-contain"
-                />
-              </motion.div>
-
-              <div className="text-center mb-8">
-                <h2 className="text-2xl font-black elegant-font text-primary mb-2">
-                  Welcome to Taya Lady
-                </h2>
-                <p className="text-gray-500 text-sm font-serif">
-                  Choose your region for exclusive products
-                </p>
+            <div className="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <div className="flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.24em] text-accent mb-2">
+                  <Sparkles size={13} /> Your world, your season
+                </div>
+                <h2 className="text-xl font-black elegant-font text-primary">Where are you shopping?</h2>
+                <p className="mt-1 text-xs text-gray-500">We’ll tailor your seasonal experience.</p>
               </div>
-
-              <div className="space-y-3 mb-6">
-                {countries.map((country, idx) => (
-                  <motion.button
-                    key={country.code}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2 + idx * 0.05 }}
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => handleCountrySelect(country.code)}
-                    className="w-full flex items-center justify-between p-4 bg-gradient-to-r from-gray-50 to-white border-2 border-gray-100 rounded-2xl hover:border-accent hover:shadow-md transition-all group"
-                  >
-                    <div className="flex items-center space-x-4">
-                      <span className="text-3xl">{country.flag}</span>
-                      <span className="font-bold text-primary text-base">{country.name}</span>
-                    </div>
-                    <motion.div
-                      whileHover={{ rotate: 15 }}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <Sparkles size={18} className="text-accent" />
-                    </motion.div>
-                  </motion.button>
-                ))}
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="flex items-center justify-center space-x-2 bg-gradient-to-r from-accent to-rose-300 text-white py-3 rounded-full"
-              >
-                <Truck size={18} />
-                <span className="text-xs font-bold uppercase tracking-widest">
-                  Free Shipping on All Orders
-                </span>
-              </motion.div>
+              <button onClick={closePicker} aria-label="Close region picker" className="rounded-full p-2 text-gray-400 hover:bg-rose-50 hover:text-primary transition-colors">
+                <X size={16} />
+              </button>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+
+            <div className="space-y-2">
+              {countries.map((country, index) => (
+                <motion.button
+                  key={country.code}
+                  initial={{ opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.06 }}
+                  whileHover={{ x: 3 }}
+                  whileTap={{ scale: 0.985 }}
+                  onClick={() => handleCountrySelect(country)}
+                  className={`group flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-all ${selectedCountry === country.code ? 'border-accent/50 bg-rose-50' : 'border-gray-100 bg-white hover:border-rose-200 hover:bg-rose-50/60'}`}
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-rose-50 to-white text-2xl shadow-sm">{country.flag}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-bold text-primary">{country.name}</span>
+                    <span className="mt-0.5 block text-[10px] uppercase tracking-widest text-gray-400">{country.detail}</span>
+                  </span>
+                  <ArrowUpRight size={16} className="text-accent opacity-0 transition-opacity group-hover:opacity-100" />
+                </motion.button>
+              ))}
+            </div>
+            <div className="mt-4 flex items-center justify-center gap-2 text-[9px] font-bold uppercase tracking-[0.16em] text-gray-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> A little beauty, wherever you are
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
+      <motion.button
+        type="button"
+        onClick={() => setIsOpen(value => !value)}
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.97 }}
+        aria-expanded={isOpen}
+        aria-label={selected ? `Shopping in ${selected.name}. Change region` : 'Choose your shopping region'}
+        className="flex items-center gap-2 rounded-full border border-white/80 bg-primary px-4 py-3 text-white shadow-[0_12px_36px_-12px_rgba(65,24,44,0.65)] transition-colors hover:bg-accent"
+      >
+        <Globe2 size={16} />
+        <span className="text-[10px] font-bold uppercase tracking-[0.14em]">{selected ? `${selected.flag} ${selected.name}` : 'Choose region'}</span>
+        <span className="ml-1 h-1.5 w-1.5 rounded-full bg-pink-300" />
+      </motion.button>
+    </div>
   )
 }
 

@@ -164,7 +164,6 @@ const Home = () => {
     return localStorage.getItem('selectedCountry') || null
   })
   const containerRef = useRef(null)
-  const [regionPickerOpen, setRegionPickerOpen] = useState(false)
   const [seasonInfo, setSeasonInfo] = useState(() => selectedCountry ? getSeasonInfo(selectedCountry) : null)
 
   useEffect(() => {
@@ -218,7 +217,7 @@ const Home = () => {
         <meta name="twitter:image" content="https://i.imgur.com/FMWyUYh.png" />
       </Helmet>
       <div ref={containerRef} className="bg-white">
-      <CountrySelector onCountrySelect={setSelectedCountry} open={regionPickerOpen} onClose={() => setRegionPickerOpen(false)} />
+      <CountrySelector onCountrySelect={setSelectedCountry} selectedCountry={selectedCountry} />
       <HeroCarousel />
 
       {selectedCountry && (
@@ -355,7 +354,6 @@ const Home = () => {
               <div className="inline-block bg-white/90 backdrop-blur-md px-4 py-2 sm:px-8 sm:py-5 md:px-12 md:py-10 rounded-xl shadow-2xl mb-6 border border-rose-100">
                 {seasonInfo ? <TimerCountdown targetDate={seasonInfo.targetDate} size="large" /> : <span className="text-sm font-bold text-primary">Choose your region to see your seasonal countdown</span>}
               </div>
-              <div><button onClick={() => setRegionPickerOpen(true)} className="text-xs font-bold uppercase tracking-widest text-primary hover:text-accent underline underline-offset-4">{seasonInfo ? `Shopping in ${seasonInfo.regionName} · Change region` : 'Choose your region'}</button></div>
             </motion.div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-20">
