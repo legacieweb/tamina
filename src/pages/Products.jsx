@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import { products as localProducts } from '../data/products'
 import { api } from '../utils/api'
@@ -36,6 +36,7 @@ const Products = ({ forcedCategory, forcedTag }) => {
   const [sortBy, setSortBy] = useState('random')
   const [currentPage, setCurrentPage] = useState(1)
   const [isMobile, setIsMobile] = useState(false)
+  const catalogTopRef = useRef(null)
 
   const productsPerPage = isMobile ? 14 : 15
 
@@ -87,6 +88,13 @@ const Products = ({ forcedCategory, forcedTag }) => {
     currentPage * productsPerPage
   )
 
+  const goToPage = (page) => {
+    setCurrentPage(page)
+    requestAnimationFrame(() => {
+      catalogTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
   const categoryDisplayName = category === 'All' ? 'All Beauty' : (categories.includes(category) ? category : 'Search Results')
 
   return (
@@ -109,7 +117,7 @@ const Products = ({ forcedCategory, forcedTag }) => {
         <meta name="twitter:description" content={`Shop ${categoryDisplayName.toLowerCase()} from Taya Lady. Premium clean beauty products.`} />
         <meta name="twitter:image" content="https://i.imgur.com/FMWyUYh.png" />
       </Helmet>
-      <div className="pt-16 sm:pt-44 min-h-screen bg-white">
+      <div ref={catalogTopRef} className="pt-16 sm:pt-44 min-h-screen bg-white">
         {/* Mobile Header */}
         <div className="block sm:hidden">
           <div className="max-w-[1800px] mx-auto px-4 mb-8">
@@ -312,7 +320,7 @@ const Products = ({ forcedCategory, forcedTag }) => {
         {totalPages > 1 && (
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-x-2 mt-16 pb-20 px-4">
             <button
-              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              onClick={() => goToPage(Math.max(currentPage - 1, 1))}
               disabled={currentPage === 1}
               className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 border-2 border-accent text-accent font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-accent hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
@@ -322,7 +330,7 @@ const Products = ({ forcedCategory, forcedTag }) => {
               {[...Array(totalPages)].map((_, i) => (
                 <button
                   key={i + 1}
-                  onClick={() => setCurrentPage(i + 1)}
+                  onClick={() => goToPage(i + 1)}
                   className={`w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center font-bold text-[10px] sm:text-xs uppercase transition-all ${
                     currentPage === i + 1
                       ? 'bg-accent text-white'
@@ -334,7 +342,7 @@ const Products = ({ forcedCategory, forcedTag }) => {
               ))}
             </div>
             <button
-              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+              onClick={() => goToPage(Math.min(currentPage + 1, totalPages))}
               disabled={currentPage === totalPages}
               className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 border-2 border-accent text-accent font-bold text-[10px] sm:text-xs uppercase tracking-widest hover:bg-accent hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
