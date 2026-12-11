@@ -1,9 +1,35 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
+const SEASONS = [
+  { name: 'Spring', startMonth: 2, endMonth: 4, note: 'Fresh starts, soft color, and radiant skin.' },
+  { name: 'Summer', startMonth: 5, endMonth: 7, note: 'Sunlit looks and beauty made for brighter days.' },
+  { name: 'Autumn', startMonth: 8, endMonth: 10, note: 'Warm tones and nourishing seasonal rituals.' },
+  { name: 'Winter', startMonth: 11, endMonth: 1, note: 'Comforting care and luminous holiday looks.' }
+]
+
+export const getSeasonInfo = (region, now = new Date()) => {
+  const month = now.getMonth()
+  const season = SEASONS.find(({ startMonth, endMonth }) =>
+    startMonth <= endMonth ? month >= startMonth && month <= endMonth : month >= startMonth || month <= endMonth
+  )
+  const nextSeason = SEASONS[(SEASONS.indexOf(season) + 1) % SEASONS.length]
+  let year = now.getFullYear()
+  if (nextSeason.startMonth <= month) year += 1
+  const targetDate = new Date(year, nextSeason.startMonth, 1)
+
+  return {
+    season: season.name,
+    nextSeason: nextSeason.name,
+    note: season.note,
+    regionName: region === 'USA' ? 'United States' : region === 'UK' ? 'United Kingdom' : 'Canada',
+    targetDate: targetDate.toISOString()
+  }
+}
+
 const TimerCountdown = ({ targetDate, size = 'normal' }) => {
   const calculateTimeLeft = () => {
-    const difference = new Date(targetDate).getTime() - new Date().getTime()
+    const difference = new Date(targetDate).getTime() - Date.now()
     if (difference <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 }
 
     return {

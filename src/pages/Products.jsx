@@ -92,21 +92,21 @@ const Products = ({ forcedCategory, forcedTag }) => {
   return (
     <>
       <Helmet>
-        <title>{categoryDisplayName} | Tamina Beauty</title>
-        <meta name="description" content={`Shop ${categoryDisplayName.toLowerCase()} from Tamina Beauty. Premium clean skincare, makeup, and luxury beauty products with international shipping.`} />
+        <title>{categoryDisplayName} | Taya Lady</title>
+        <meta name="description" content={`Shop ${categoryDisplayName.toLowerCase()} from Taya Lady. Premium clean skincare, makeup, and luxury beauty products with international shipping.`} />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Tamina Beauty" />
+        <meta property="og:site_name" content="Taya Lady" />
         <meta property="og:url" content={`https://taminabeauty.iyonicorp.com/#/products?category=${encodeURIComponent(category)}${tag ? `&tag=${tag}` : ''}${searchQuery ? `&search=${searchQuery}` : ''}`} />
-        <meta property="og:title" content={`${categoryDisplayName} | Tamina Beauty`} />
-        <meta property="og:description" content={`Shop ${categoryDisplayName.toLowerCase()} from Tamina Beauty. Premium clean beauty products with international shipping.`} />
+        <meta property="og:title" content={`${categoryDisplayName} | Taya Lady`} />
+        <meta property="og:description" content={`Shop ${categoryDisplayName.toLowerCase()} from Taya Lady. Premium clean beauty products with international shipping.`} />
         <meta property="og:image" content="https://i.imgur.com/FMWyUYh.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Tamina Beauty Products" />
+        <meta property="og:image:alt" content="Taya Lady Products" />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${categoryDisplayName} | Tamina Beauty`} />
-        <meta name="twitter:description" content={`Shop ${categoryDisplayName.toLowerCase()} from Tamina Beauty. Premium clean beauty products.`} />
+        <meta name="twitter:title" content={`${categoryDisplayName} | Taya Lady`} />
+        <meta name="twitter:description" content={`Shop ${categoryDisplayName.toLowerCase()} from Taya Lady. Premium clean beauty products.`} />
         <meta name="twitter:image" content="https://i.imgur.com/FMWyUYh.png" />
       </Helmet>
       <div className="pt-16 sm:pt-44 min-h-screen bg-white">

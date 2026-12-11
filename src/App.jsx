@@ -73,7 +73,7 @@ const Navbar = () => {
             <div>
 <Link to="/" className="flex items-center group relative overflow-hidden py-1 px-2 sm:py-2 sm:px-4">
                  <div className="flex overflow-hidden relative">
-                   {"TAMINA".split("").map((char, index) => (
+                   {"TAYA LADY".split("").map((char, index) => (
                      <motion.span
                        key={index}
                        initial={{ y: "100%", opacity: 0 }}
@@ -188,7 +188,7 @@ const Footer = () => {
                 className="flex items-center space-x-4"
               >
                 <h3 className="text-3xl font-black elegant-font">
-                  TAMINA <span className="text-accent">Beauty</span>
+                  TAYA LADY
                 </h3>
               </motion.div>
             </Link>
@@ -311,7 +311,7 @@ const Footer = () => {
         >
           <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-8 text-center md:text-left">
             <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-gray-500">
-              © 2026 Legacie Beauty • ALL RIGHTS RESERVED
+              © 2026 Taya Lady • ALL RIGHTS RESERVED
             </p>
 
             <div className="flex flex-wrap justify-center gap-x-8 gap-y-4">

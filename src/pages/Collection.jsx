@@ -30,19 +30,19 @@ const Collection = ({ title, description, category, tag }) => {
     return (
       <>
         <Helmet>
-          <title>{displayTitle} | Tamina Beauty Collections</title>
+          <title>{displayTitle} | Taya Lady Collections</title>
           <meta name="description" content={collection.description || displayDesc} />
           <meta property="og:type" content="website" />
-          <meta property="og:site_name" content="Tamina Beauty" />
+          <meta property="og:site_name" content="Taya Lady" />
           <meta property="og:url" content={`https://taminabeauty.iyonicorp.com/#/collections/${collectionId}`} />
-          <meta property="og:title" content={`${displayTitle} | Tamina Beauty`} />
+          <meta property="og:title" content={`${displayTitle} | Taya Lady`} />
           <meta property="og:description" content={collection.description || displayDesc} />
           <meta property="og:image" content={collection.heroImage || "https://i.imgur.com/FMWyUYh.png"} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
           <meta property="og:locale" content="en_US" />
           <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={`${displayTitle} | Tamina Beauty`} />
+          <meta name="twitter:title" content={`${displayTitle} | Taya Lady`} />
           <meta name="twitter:description" content={collection.description || displayDesc} />
           <meta name="twitter:image" content={collection.heroImage || "https://i.imgur.com/FMWyUYh.png"} />
         </Helmet>
@@ -101,19 +101,19 @@ const Collection = ({ title, description, category, tag }) => {
   return (
     <>
       <Helmet>
-        <title>{displayTitle} | Tamina Beauty Collections</title>
+        <title>{displayTitle} | Taya Lady Collections</title>
         <meta name="description" content={displayDesc} />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Tamina Beauty" />
+        <meta property="og:site_name" content="Taya Lady" />
         <meta property="og:url" content={`https://taminabeauty.iyonicorp.com/#/collections/${collectionId || title?.toLowerCase().replace(/\s+/g, '-')}`} />
-        <meta property="og:title" content={`${displayTitle} | Tamina Beauty`} />
+        <meta property="og:title" content={`${displayTitle} | Taya Lady`} />
         <meta property="og:description" content={displayDesc} />
         <meta property="og:image" content="https://i.imgur.com/FMWyUYh.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${displayTitle} | Tamina Beauty`} />
+        <meta name="twitter:title" content={`${displayTitle} | Taya Lady`} />
         <meta name="twitter:description" content={displayDesc} />
         <meta name="twitter:image" content="https://i.imgur.com/FMWyUYh.png" />
       </Helmet>

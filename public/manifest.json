@@ -1,21 +1,21 @@
 {
-  "name": "Tamina Beauty",
-  "short_name": "Tamina",
-  "description": "Clean luxury beauty from Kenya. International shipping to USA, UK & Canada.",
+  "name": "Taya Lady",
+  "short_name": "Taya",
+  "description": "Seasonal beauty and self care from Taya Lady. Shipping to the United States, Canada and the United Kingdom.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ec4899",
   "icons": [
     {
-      "src": "/favicon.png",
-      "sizes": "192x192",
-      "type": "image/png"
+      "src": "/taya-lady-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     },
     {
-      "src": "/favicon.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "/taya-lady-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "lang": "en",

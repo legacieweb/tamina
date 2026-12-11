@@ -192,7 +192,7 @@ const Checkout = () => {
     doc.setFontSize(14)
     doc.text(`Order Total: $${order.total.toLocaleString()}`, 140, finalY + 15)
     
-    doc.save(`TAMINA-ORDER-${order.order_number}.pdf`)
+    doc.save(`TAYA-LADY-ORDER-${order.order_number}.pdf`)
   }
 
   const handlePlaceOrder = async (reference) => {

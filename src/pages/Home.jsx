@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { products as localProducts, heroSlides, collections } from '../data/products'
 import { ArrowUpRight, Star, Leaf, Shield, Truck, Heart, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
 import InteractiveProductCard from '../components/InteractiveProductCard'
-import TimerCountdown from '../components/TimerCountdown'
+import TimerCountdown, { getSeasonInfo } from '../components/TimerCountdown'
 import CountrySelector from '../components/CountrySelector'
 import { Helmet } from 'react-helmet-async'
 
@@ -164,6 +164,16 @@ const Home = () => {
     return localStorage.getItem('selectedCountry') || null
   })
   const containerRef = useRef(null)
+  const [regionPickerOpen, setRegionPickerOpen] = useState(false)
+  const [seasonInfo, setSeasonInfo] = useState(() => selectedCountry ? getSeasonInfo(selectedCountry) : null)
+
+  useEffect(() => {
+    if (!selectedCountry) { setSeasonInfo(null); return }
+    const current = getSeasonInfo(selectedCountry)
+    setSeasonInfo(current)
+    const timer = setTimeout(() => setSeasonInfo(getSeasonInfo(selectedCountry)), Math.max(0, new Date(current.targetDate).getTime() - Date.now()))
+    return () => clearTimeout(timer)
+  }, [selectedCountry, seasonInfo?.season])
 
   useEffect(() => {
     setProducts(shuffleArray(localProducts).slice(0, 8))
@@ -190,25 +200,25 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Tamina Beauty | Clean Conscious Beauty</title>
-        <meta name="description" content="Clean, conscious beauty crafted in USA. Ethically sourced botanicals meet luxurious formulations for your radiant transformation. Shop skincare, makeup, fragrance & more." />
+        <title>Taya Lady | Beauty for Every Season</title>
+        <meta name="description" content="Discover Taya Lady beauty: seasonal skincare, makeup, fragrance and self-care for your region." />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Tamina Beauty" />
+        <meta property="og:site_name" content="Taya Lady" />
         <meta property="og:url" content="https://taminabeauty.iyonicorp.com/#/" />
-        <meta property="og:title" content="Tamina Beauty | Clean Conscious Beauty" />
-        <meta property="og:description" content="Premium clean beauty products with international shipping. Ethically sourced botanicals, cruelty-free formulations." />
+        <meta property="og:title" content="Taya Lady | Beauty for Every Season" />
+        <meta property="og:description" content="Discover Taya Lady beauty: seasonal skincare, makeup, fragrance and self-care for your region." />
         <meta property="og:image" content="https://i.imgur.com/FMWyUYh.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Tamina Beauty - Premium Clean Beauty" />
+        <meta property="og:image:alt" content="Taya Lady Beauty" />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Tamina Beauty | Clean Conscious Beauty" />
-        <meta name="twitter:description" content="Premium clean beauty products with international shipping." />
+        <meta name="twitter:title" content="Taya Lady | Beauty for Every Season" />
+        <meta name="twitter:description" content="Seasonal skincare, makeup, fragrance and self-care from Taya Lady." />
         <meta name="twitter:image" content="https://i.imgur.com/FMWyUYh.png" />
       </Helmet>
       <div ref={containerRef} className="bg-white">
-      <CountrySelector onCountrySelect={setSelectedCountry} />
+      <CountrySelector onCountrySelect={setSelectedCountry} open={regionPickerOpen} onClose={() => setRegionPickerOpen(false)} />
       <HeroCarousel />
 
       {selectedCountry && (
@@ -320,7 +330,7 @@ const Home = () => {
         </div>
       </section>
 
-{/* Limited Time Offers - Deal Focus */}
+{/* Seasonal beauty and regional countdown */}
         <section className="py-32 px-6 md:px-12 bg-gradient-to-r from-rose-50 via-white to-pink-50 relative overflow-hidden">
           <div className="absolute inset-0">
             <div className="absolute top-0 right-0 w-96 h-96 bg-rose-100 rounded-full blur-3xl opacity-30 -translate-y-1/2 translate-x-1/3" />
@@ -335,15 +345,17 @@ const Home = () => {
               className="text-center mb-16"
             >
               <span className="text-accent text-[10px] font-bold uppercase tracking-[0.5em] mb-4 block">
-                Limited Time Offers
+                {seasonInfo ? `${seasonInfo.season} in ${seasonInfo.regionName}` : 'A Season of Beauty'}
               </span>
               <h2 className="text-4xl md:text-6xl font-black elegant-font tracking-tighter mb-12 text-primary">
-                Fall Vibes Collection
+                {seasonInfo ? `${seasonInfo.season}, Beautifully` : 'Beauty for Every Season'}
               </h2>
-              
-              <div className="inline-block bg-white/90 backdrop-blur-md px-4 py-2 sm:px-8 sm:py-5 md:px-12 md:py-10 rounded-xl shadow-2xl mb-16 border border-rose-100">
-                <TimerCountdown targetDate="2026-10-01" size="large" />
+              <p className="text-gray-600 max-w-xl mx-auto mb-8">{seasonInfo?.note || 'Thoughtful beauty picks, tailored to the season wherever you are.'}</p>
+              {seasonInfo && <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-4">{seasonInfo.nextSeason} arrives in</p>}
+              <div className="inline-block bg-white/90 backdrop-blur-md px-4 py-2 sm:px-8 sm:py-5 md:px-12 md:py-10 rounded-xl shadow-2xl mb-6 border border-rose-100">
+                {seasonInfo ? <TimerCountdown targetDate={seasonInfo.targetDate} size="large" /> : <span className="text-sm font-bold text-primary">Choose your region to see your seasonal countdown</span>}
               </div>
+              <div><button onClick={() => setRegionPickerOpen(true)} className="text-xs font-bold uppercase tracking-widest text-primary hover:text-accent underline underline-offset-4">{seasonInfo ? `Shopping in ${seasonInfo.regionName} · Change region` : 'Choose your region'}</button></div>
             </motion.div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-20">

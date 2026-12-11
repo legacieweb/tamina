@@ -29,7 +29,7 @@ const ThankYou = () => {
           </div>
 
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-accent mb-6">TAMINA Confirmation</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-accent mb-6">TAYA LADY Confirmation</p>
             <h1 className="text-6xl md:text-8xl font-black elegant-font tracking-tighter leading-none uppercase mb-8">
               Thank You. <br />
               <span className="italic font-normal serif text-accent">Glow beautifully.</span>

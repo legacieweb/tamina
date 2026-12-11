@@ -20,7 +20,7 @@ const ShippingPolicy = () => {
         <div className="space-y-12 text-gray-600 leading-relaxed prose prose-lg max-w-none">
 <section>
              <h2 className="text-2xl font-black elegant-font uppercase tracking-tight text-primary mb-6">Delivery Estimates</h2>
-             <p>Each Tamina Beauty product is carefully packaged. We deliver to USA, Canada, and UK with estimated shipping times of 3-12 business days.</p>
+             <p>Each Taya Lady product is carefully packaged. We deliver to USA, Canada, and UK with estimated shipping times of 3-12 business days.</p>
            </section>
 
 
@@ -36,7 +36,7 @@ const ShippingPolicy = () => {
 
           <section>
             <h2 className="text-2xl font-black elegant-font uppercase tracking-tight text-primary mb-6">Beauty Support</h2>
-            <p>If you have any questions or concerns about your delivery, please reach out to our beauty team at hello@Taminabeauty.com.</p>
+            <p>If you have any questions or concerns about your delivery, please reach out to our beauty team at hello@Taya Ladybeauty.com.</p>
           </section>
         </div>
       </div>

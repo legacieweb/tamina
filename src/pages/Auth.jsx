@@ -61,7 +61,7 @@ const Auth = () => {
         {/* Brand Overlay */}
         <div className="absolute top-12 left-12 z-10">
 <Link to="/" className="text-3xl font-black elegant-font text-white tracking-tighter flex flex-col leading-none">
-             <span>TAMINA</span>
+             <span>TAYA LADY</span>
              <span className="text-[8px] tracking-[0.8em] text-accent ml-1 -mt-1 font-bold">254</span>
            </Link>
         </div>
@@ -99,7 +99,7 @@ const Auth = () => {
           
           <div className="lg:hidden">
 <Link to="/" className="text-xl font-black elegant-font tracking-tighter flex flex-col leading-none text-center">
-               <span>TAMINA</span>
+               <span>TAYA LADY</span>
              </Link>
           </div>
           
@@ -228,7 +228,7 @@ const Auth = () => {
 
         {/* Bottom Footer Section for Auth */}
         <div className="p-12 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-black">
-          © 2026 TAMINA • PRIVATE ACCESS
+          © 2026 TAYA LADY • PRIVATE ACCESS
         </div>
 
       </div>

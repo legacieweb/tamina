@@ -88,12 +88,12 @@ const ProductDetails = () => {
   return (
     <>
       <Helmet>
-        <title>{product.name} | Tamina Beauty</title>
+        <title>{product.name} | Taya Lady</title>
         <meta name="description" content={product.description} />
         <meta property="og:type" content="product" />
-        <meta property="og:site_name" content="Tamina Beauty" />
+        <meta property="og:site_name" content="Taya Lady" />
         <meta property="og:url" content={`https://taminabeauty.iyonicorp.com/#/product/${product.id}`} />
-        <meta property="og:title" content={`${product.name} | Tamina Beauty`} />
+        <meta property="og:title" content={`${product.name} | Taya Lady`} />
         <meta property="og:description" content={product.description} />
         <meta property="og:image" content={product.images[0]} />
         <meta property="og:image:width" content="1200" />
@@ -101,7 +101,7 @@ const ProductDetails = () => {
         <meta property="og:image:alt" content={product.name} />
         <meta property="og:locale" content="en_US" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${product.name} | Tamina Beauty`} />
+        <meta name="twitter:title" content={`${product.name} | Taya Lady`} />
         <meta name="twitter:description" content={product.description} />
         <meta name="twitter:image" content={product.images[0]} />
       </Helmet>

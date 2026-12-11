@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Truck, Sparkles } from 'lucide-react'
 
-const CountrySelector = ({ onCountrySelect }) => {
+const CountrySelector = ({ onCountrySelect, open = false, onClose }) => {
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
@@ -12,10 +12,15 @@ const CountrySelector = ({ onCountrySelect }) => {
     }
   }, [])
 
+  useEffect(() => {
+    if (open) setIsOpen(true)
+  }, [open])
+
   const handleCountrySelect = (country) => {
     localStorage.setItem('selectedCountry', country)
     onCountrySelect(country)
     setIsOpen(false)
+    onClose?.()
   }
 
   const countries = [
@@ -44,7 +49,7 @@ const CountrySelector = ({ onCountrySelect }) => {
             <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-pink-200/20 to-accent/20 rounded-full translate-y-1/2 -translate-x-1/4" />
 
             <button
-              onClick={() => setIsOpen(false)}
+              onClick={() => { setIsOpen(false); onClose?.() }}
               className="absolute top-4 right-4 text-gray-300 hover:text-primary transition-colors z-10"
             >
               <X size={20} />
@@ -58,15 +63,15 @@ const CountrySelector = ({ onCountrySelect }) => {
                 className="w-20 h-20 bg-pink-500 rounded-full flex items-center justify-center mx-auto mb-5 shadow-lg"
               >
                 <img
-                  src="/logo.png"
-                  alt="Tamina Beauty"
+                  src="/taya-lady-mark.svg"
+                  alt="Taya Lady"
                   className="w-12 h-12 object-contain"
                 />
               </motion.div>
 
               <div className="text-center mb-8">
                 <h2 className="text-2xl font-black elegant-font text-primary mb-2">
-                  Welcome to TAMINA
+                  Welcome to Taya Lady
                 </h2>
                 <p className="text-gray-500 text-sm font-serif">
                   Choose your region for exclusive products
